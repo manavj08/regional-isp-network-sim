@@ -1,0 +1,37 @@
+! EDGE - ISP edge router (Cisco 2911)
+enable
+configure terminal
+hostname EDGE
+no ip domain-lookup
+!
+interface Loopback0
+ ip address 10.255.255.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Link to UPSTREAM
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Link to CORE1
+ ip address 10.0.0.1 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Link to CORE2
+ ip address 10.0.0.5 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+router ospf 1
+ router-id 10.255.255.1
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ network 10.255.255.1 0.0.0.0 area 0
+ default-information originate
+!
+end
+write memory

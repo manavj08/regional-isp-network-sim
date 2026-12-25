@@ -1,0 +1,30 @@
+! CE-BUS - customer edge router, Business (Cisco 2911)
+enable
+configure terminal
+hostname CE-BUS
+no ip domain-lookup
+!
+interface Loopback0
+ ip address 10.255.255.12 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Uplink to SW-AGG (ISP access segment)
+ ip address 10.0.20.3 255.255.255.248
+ ip ospf priority 0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Business LAN gateway
+ ip address 192.168.10.193 255.255.255.192
+ ip helper-address 10.0.30.2
+ no shutdown
+!
+router ospf 1
+ router-id 10.255.255.12
+ passive-interface GigabitEthernet0/1
+ network 10.0.20.0 0.0.0.7 area 0
+ network 192.168.10.192 0.0.0.63 area 0
+ network 10.255.255.12 0.0.0.0 area 0
+!
+end
+write memory

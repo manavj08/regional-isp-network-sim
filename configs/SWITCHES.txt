@@ -1,0 +1,9 @@
+! Switches SW-AGG, SW-SRV, SW-RES, SW-BUS, SW-EDU (Cisco 2960)
+! No VLANs or trunks are used. Defaults work; only set the hostname.
+! Run on each switch, changing the name:
+enable
+configure terminal
+hostname SW-AGG
+no ip domain-lookup
+end
+write memory

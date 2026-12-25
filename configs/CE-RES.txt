@@ -1,0 +1,30 @@
+! CE-RES - customer edge router, Residential (Cisco 2911)
+enable
+configure terminal
+hostname CE-RES
+no ip domain-lookup
+!
+interface Loopback0
+ ip address 10.255.255.11 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Uplink to SW-AGG (ISP access segment)
+ ip address 10.0.20.2 255.255.255.248
+ ip ospf priority 0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Residential LAN gateway
+ ip address 192.168.10.129 255.255.255.192
+ ip helper-address 10.0.30.2
+ no shutdown
+!
+router ospf 1
+ router-id 10.255.255.11
+ passive-interface GigabitEthernet0/1
+ network 10.0.20.0 0.0.0.7 area 0
+ network 192.168.10.128 0.0.0.63 area 0
+ network 10.255.255.11 0.0.0.0 area 0
+!
+end
+write memory

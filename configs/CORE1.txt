@@ -1,0 +1,36 @@
+! CORE1 - ISP core router, serves the customer access segment (Cisco 2911)
+enable
+configure terminal
+hostname CORE1
+no ip domain-lookup
+!
+interface Loopback0
+ ip address 10.255.255.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Link to EDGE
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Link to CORE2
+ ip address 10.0.0.9 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Customer access segment (SW-AGG)
+ ip address 10.0.20.1 255.255.255.248
+ ip ospf priority 100
+ no shutdown
+!
+router ospf 1
+ router-id 10.255.255.2
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.8 0.0.0.3 area 0
+ network 10.0.20.0 0.0.0.7 area 0
+ network 10.255.255.2 0.0.0.0 area 0
+!
+end
+write memory

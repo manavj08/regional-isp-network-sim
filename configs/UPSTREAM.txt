@@ -1,0 +1,21 @@
+! UPSTREAM - simulated internet provider (Cisco 2911)
+enable
+configure terminal
+hostname UPSTREAM
+no ip domain-lookup
+!
+interface GigabitEthernet0/0
+ description Link to ISP EDGE
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+!
+interface Loopback0
+ description Simulated internet host
+ ip address 198.51.100.10 255.255.255.255
+!
+! Return routes to the ISP (no NAT in this project)
+ip route 10.0.0.0 255.0.0.0 203.0.113.2
+ip route 192.168.0.0 255.255.0.0 203.0.113.2
+!
+end
+write memory
